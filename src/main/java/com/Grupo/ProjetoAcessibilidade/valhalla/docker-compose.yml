@@ -1,0 +1,13 @@
+services:
+  valhalla:
+    image: valhalla/valhalla:latest
+    build: .
+    container_name: valhalla_service
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./custom_files:/valhalla
+    #
+    # 👇 ADD THIS LINE 👇
+    #
+    command: valhalla_service -c /valhalla/valhalla.json

@@ -1,0 +1,48 @@
+{
+  "httpd": {
+    "service": {
+      "listen": ["tcp://0.0.0.0:8002"],
+      "loopback": "tcp://127.0.0.1:6001",
+      "interrupt": true
+    }
+  },
+  "mjolnir": {
+    "tile_dir": "/valhalla/valhalla_tiles",
+    "tile_extract": "/valhalla/valhalla_tiles.tar",
+    "use_timezones": false,
+    "use_admin_db": false,
+    "concurrency": 1,
+    "tags": [
+      "sidewalk-wheelchair-left",
+      "sidewalk-wheelchair-right",
+      "kerb:wheelchair",
+      "traffic_signals:wheelchair"
+    ]
+  },
+  "valhalla": {
+    "service": {
+      "listen": ["tcp://127.0.0.1:5558"],
+      "loopback": "tcp://127.0.0.1:6001"
+    },
+    "tile_dir": "/valhalla/valhalla_tiles",
+    "logging": { "type": "std_out" }
+  },
+  "loki": {
+    "logging": { "type": "std_out" },
+    "service": { "proxy": "tcp://127.0.0.1:5558" },
+    "tile_dir": "/valhalla/valhalla_tiles",
+    "concurrency": 1
+  },
+  "thor": {
+    "logging": { "type": "std_out" },
+    "service": { "proxy": "tcp://127.0.0.1:5558" },
+    "tile_dir": "/valhalla/valhalla_tiles",
+    "concurrency": 1
+  },
+  "odin": {
+    "logging": { "type": "std_out" },
+    "service": { "proxy": "tcp://127.0.0.1:5558" },
+    "tile_dir": "/valhalla/valhalla_tiles",
+    "concurrency": 1
+  }
+}
